@@ -1922,9 +1922,12 @@ void AuctionHouseBot::Update()
          if (sWorld->getBoolConfig(CONFIG_ALLOW_TWO_SIDE_INTERACTION_AUCTION) == false)
          {
              AddNewAuctions(playersPointerVector, &AllianceConfig);
+             AddListingGroupAuctions(playersPointerVector, &AllianceConfig);
              AddNewAuctions(playersPointerVector, &HordeConfig);
+             AddListingGroupAuctions(playersPointerVector, &HordeConfig);
          }
          AddNewAuctions(playersPointerVector, &NeutralConfig);
+         AddListingGroupAuctions(playersPointerVector, &NeutralConfig);
      }
 
      // Place New Bids
