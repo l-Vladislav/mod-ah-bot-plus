@@ -1013,6 +1013,21 @@ AuctionHouseBot.ListedItemIDRestrict.MaxItemID = 200000
 AuctionHouseBot.ListedItemIDRestrict.ExceptionItemIDs = 
 
 ###############################################################################
+#    AuctionHouseBot.ListingGroups.Enabled
+#        If true, the items of the world tables mod_auctionhousebot_listing_* are listed
+#        in addition to the regular listings. Item filters do not apply to them.
+#        The price is the cost of the materials multiplied by the multiplier of the group
+#    Default: false
+#
+#    AuctionHouseBot.ListingGroups.ItemsPerCycle
+#        The most auctions of one group added to one auction house per sell cycle
+#    Default: 5
+###############################################################################
+
+AuctionHouseBot.ListingGroups.Enabled = false
+AuctionHouseBot.ListingGroups.ItemsPerCycle = 5
+
+###############################################################################
 #    AuctionHouseBot.DisabledItemTextFilter
 #        If true, the seller bot won't list items with bad names like "OLD" and "D'Sak"
 #    Default: true

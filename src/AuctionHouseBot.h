@@ -41,6 +41,14 @@ struct ListProportionNode
     uint32 Proportion = 0;
 };
 
+struct ListingGroup
+{
+    uint32 MaxAuctions = 0;
+    float PriceMultiplierMin = 1.0f;
+    float PriceMultiplierMax = 1.0f;
+    std::vector<std::pair<uint32, uint32>> Items; // item id, cost id
+};
+
 class FactionSpecificAuctionHouseConfig
 {
 private:
@@ -324,6 +332,12 @@ private:
     std::set<uint32> AdvancedListingRuleUseDropRatesRecipeAffectedQualities;
     float AdvancedListingRuleUseDropRatesMinDropRate;
     std::unordered_set<uint32> QuestRewardItemIDs;
+    bool ListingGroupsEnabled = false;
+    uint32 ListingGroupsItemsPerCycle = 5;
+    std::map<uint8, ListingGroup> ListingGroups;
+    std::unordered_map<uint32, uint8> ListingGroupByItemID;
+    std::unordered_map<uint32, std::vector<std::pair<uint32, float>>> ListingCosts;
+    std::unordered_map<uint32, float> ListingCostVendorPrices;
 
     FactionSpecificAuctionHouseConfig AllianceConfig;
     FactionSpecificAuctionHouseConfig HordeConfig;
@@ -376,6 +390,9 @@ public:
     std::unordered_set<uint32> GetItemIDsProducedByRecipes();
     bool IsItemADisabledRecipeProducedClassSubclass(ItemTemplate const* itemTemplate);
     void PopulateItemCandidatesAndProportions();
+    void LoadListingGroups();
+    uint64 CalculateListingCost(uint32 costID);
+    void AddListingGroupAuctions(std::vector<Player*> const& AHBPlayers, FactionSpecificAuctionHouseConfig* config);
     uint32 GetRandomItemIDForListing();
     void AddNewAuctions(std::vector<Player*> AHBPlayers, FactionSpecificAuctionHouseConfig* config);
     void AddNewAuctionBuyerBotBid(std::vector<Player*> AHBPlayers, FactionSpecificAuctionHouseConfig* config);
